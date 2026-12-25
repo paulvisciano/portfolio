@@ -19,6 +19,8 @@
     { "source": "/blog/what-are-sci-fi-apps/", "destination": "/blog/what-are-spatial-apps", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/resume", "destination": "/resume.pdf" },
+    { "source": "/resume/", "destination": "/resume.pdf" },
     { "source": "/apps/musical-cubes", "destination": "https://musical-cubes.vercel.app/" },
     { "source": "/apps/musical-cubes/", "destination": "https://musical-cubes.vercel.app/" },
     { "source": "/apps/musical-cubes/:path*", "destination": "https://musical-cubes.vercel.app/:path*" },
@@ -31,6 +33,14 @@
     { "source": "/", "destination": "/index.html" }
   ],
   "headers": [
+    {
+      "source": "/resume",
+      "headers": [
+        { "key": "Content-Type", "value": "application/pdf" },
+        { "key": "Content-Disposition", "value": "inline; filename=\"Paul_Visciano_Resume.pdf\"" },
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
     {
       "source": "/fonts/(.*)",
       "headers": [
