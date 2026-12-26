@@ -21,6 +21,8 @@
   "rewrites": [
     { "source": "/resume", "destination": "/resume.pdf" },
     { "source": "/resume/", "destination": "/resume.pdf" },
+    { "source": "/resume-dark", "destination": "/resume-dark.pdf" },
+    { "source": "/resume-dark/", "destination": "/resume-dark.pdf" },
     { "source": "/apps/musical-cubes", "destination": "https://musical-cubes.vercel.app/" },
     { "source": "/apps/musical-cubes/", "destination": "https://musical-cubes.vercel.app/" },
     { "source": "/apps/musical-cubes/:path*", "destination": "https://musical-cubes.vercel.app/:path*" },
@@ -33,6 +35,14 @@
     { "source": "/", "destination": "/index.html" }
   ],
   "headers": [
+    {
+      "source": "/resume-dark",
+      "headers": [
+        { "key": "Content-Type", "value": "application/pdf" },
+        { "key": "Content-Disposition", "value": "inline; filename=\"Paul_Visciano_Resume_Dark.pdf\"" },
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
     {
       "source": "/resume",
       "headers": [
